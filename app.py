@@ -5,6 +5,7 @@ from collections import Counter
 from html import escape
 from itertools import groupby
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import csv
 import json
 import io
 from PIL import Image
@@ -36,7 +37,7 @@ def badge(status):
 
 def layout(title, content, current="/"):
     links = []
-    for path, label in (("/", "Posts"), ("/calendar", "Calendar")):
+    for path, label in (("/", "Posts"), ("/calendar", "Calendar"), ("/evaluation", "Evaluation results")):
         active = ' aria-current="page"' if path == current else ""
         links.append(f'<a href="{path}"{active}>{label}</a>')
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -253,6 +254,32 @@ def calendar(day=None, month=None):
     return layout("Calendar", f"""<div class="schedule-workspace"><h1>Post calendar</h1>{controls}
         <div id="agenda">{''.join(dates)}{show_month}</div>{queue}</div>""", "/calendar")
 
+def evaluation():
+    checks = {
+        "tone": "Topic, voice and format",
+        "length": "Platform length",
+        "no_banned_phrase": "No banned phrases",
+        "call_to_action": "Invitation to shop or get in touch",
+    }
+    sections = []
+    for source, name, folder in (("n8n", "n8n · Gemini", ROOT / "n8n"),
+                                 ("website", "Website · Offline writer", ROOT)):
+        with (folder / "evaluation" / "scores.csv").open(encoding="utf-8") as scores:
+            rows = list(csv.DictReader(scores))
+        total = len(rows)
+        passed = sum(row["pass"] == "True" for row in rows)
+        results = "".join(
+            f'<tr><th scope="row">{label}</th><td>{sum(r[key] == "True" for r in rows)} / {total}</td></tr>'
+            for key, label in checks.items()
+        )
+        ideas = len({r["idea_id"] for r in rows})
+        sections.append(f'''<section class="report" id="{source}" aria-labelledby="{source}-title">
+            <h2 id="{source}-title">{name}</h2><p><strong>{passed} of {total} drafts passed</strong> across {ideas} ideas.</p>
+            <table aria-labelledby="{source}-title"><thead><tr><th scope="col">Check</th><th scope="col">Passed</th></tr></thead>
+            <tbody>{results}</tbody></table></section>''')
+    return layout("Evaluation results", f'''<div class="single"><h1>Evaluation results</h1>
+        <p class="intro">Last saved tests for LinkedIn, X and Instagram.</p>{"".join(sections)}</div>''', "/evaluation")
+
 class Handler(BaseHTTPRequestHandler):
     def reply(self,body,kind="text/html; charset=utf-8",status=200):
         data=body.encode() if isinstance(body,str) else body
@@ -271,6 +298,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if route.path=="/": return self.reply(home(parse_qs(route.query).get("view",["all"])[0]))
             if route.path=="/new": return self.reply(new_post())
+            if route.path=="/evaluation": return self.reply(evaluation())
             if route.path=="/calendar":
                 params = parse_qs(route.query)
                 return self.reply(calendar(params.get("day",[None])[0],params.get("month",[None])[0]))
