@@ -50,6 +50,22 @@ def save(idea, pack, source):
         return c.execute("INSERT INTO packs(idea,data,image,source) VALUES(?,?,?,?)",
                          (idea,json.dumps(pack),png,source)).lastrowid
 
+def schedule(pack_id, version, when):
+    try:
+        moment = datetime.strptime(when, "%Y-%m-%dT%H:%M").replace(tzinfo=PKT)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Choose a date and time in Pakistan time.") from exc
+    if moment <= datetime.now(PKT):
+        raise ValueError("Choose a future time for the calendar.")
+    with db() as c:
+        updated = c.execute("""UPDATE packs SET status='Scheduled',version=version+1
+            WHERE id=? AND version=? AND status='Approved'""", (pack_id,version))
+        if updated.rowcount != 1:
+            raise ValueError("Only an approved, unscheduled draft can be scheduled. Reopen the draft.")
+        c.executemany("INSERT INTO calendar VALUES(?,?,?)",
+                      [(pack_id,p,moment.isoformat(timespec="minutes")) for p in PLATFORMS])
+    return moment.date()
+
 def review(pack_id, version, action, replacement=None):
     with db() as c:
         if action == "approve":
