@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "idea": "Feature rings as a birthday gift. Invite customers to message us for sizes.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell rings for a birthday.\n\nMessage us for ring sizes.",
+      "x": "Shop rings for a birthday at Wrist.Hive. Message us for ring sizes.",
+      "instagram": "Our rings for a birthday, here at Wrist.Hive. Message us for ring sizes. #Rings #WristHive",
+      "scene": "ring",
+      "palette": "lilac"
+    }
+  },
+  {
+    "id": 2,
+    "idea": "Promote chocolates for Eid. Invite customers to order by message.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell chocolates for Eid.\n\nDM us to order.",
+      "x": "Shop chocolates for Eid at Wrist.Hive. DM us to order.",
+      "instagram": "Our chocolates for Eid, here at Wrist.Hive. DM us to order. #Chocolates #WristHive",
+      "scene": "chocolates",
+      "palette": "honey"
+    }
+  },
+  {
+    "id": 3,
+    "idea": "Show our bracelets for a friend. Invite shoppers to visit the shop.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell bracelets for a friend.\n\nVisit our shop in Sargodha to see them.",
+      "x": "Shop bracelets for a friend at Wrist.Hive. Visit our shop in Sargodha to see them.",
+      "instagram": "Our bracelets for a friend, here at Wrist.Hive. Visit our shop in Sargodha to see them. #Bracelets #WristHive",
+      "scene": "bracelet",
+      "palette": "sage"
+    }
+  },
+  {
+    "id": 4,
+    "idea": "Promote a ring for an anniversary.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell rings for an anniversary.\n\nMessage us for details.",
+      "x": "Shop rings for an anniversary at Wrist.Hive. Message us for details.",
+      "instagram": "Our rings for an anniversary, here at Wrist.Hive. Message us for details. #Rings #WristHive",
+      "scene": "ring",
+      "palette": "lilac"
+    }
+  },
+  {
+    "id": 5,
+    "idea": "Feature chocolates as a thank-you gift.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell chocolates to say thank you.\n\nMessage us for details.",
+      "x": "Shop chocolates to say thank you at Wrist.Hive. Message us for details.",
+      "instagram": "Our chocolates to say thank you, here at Wrist.Hive. Message us for details. #Chocolates #WristHive",
+      "scene": "chocolates",
+      "palette": "honey"
+    }
+  },
+  {
+    "id": 6,
+    "idea": "Show bracelets for a birthday.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell bracelets for a birthday.\n\nMessage us for details.",
+      "x": "Shop bracelets for a birthday at Wrist.Hive. Message us for details.",
+      "instagram": "Our bracelets for a birthday, here at Wrist.Hive. Message us for details. #Bracelets #WristHive",
+      "scene": "bracelet",
+      "palette": "sage"
+    }
+  },
+  {
+    "id": 7,
+    "idea": "Feature a gift box for a friend.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell gift boxes for a friend.\n\nMessage us for details.",
+      "x": "Shop gift boxes for a friend at Wrist.Hive. Message us for details.",
+      "instagram": "Our gift boxes for a friend, here at Wrist.Hive. Message us for details. #GiftBox #WristHive",
+      "scene": "box",
+      "palette": "rose"
+    }
+  },
+  {
+    "id": 8,
+    "idea": "Promote a baby gift basket.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell gift baskets for a new baby.\n\nMessage us for details.",
+      "x": "Shop gift baskets for a new baby at Wrist.Hive. Message us for details.",
+      "instagram": "Our gift baskets for a new baby, here at Wrist.Hive. Message us for details. #GiftBasket #WristHive",
+      "scene": "basket",
+      "palette": "rose"
+    }
+  },
+  {
+    "id": 9,
+    "idea": "Feature our Nikah plates and booklets for couples.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell Nikah booklets and Nikah plates for the couple.\n\nMessage us for details.",
+      "x": "Shop Nikah booklets and Nikah plates for the couple at Wrist.Hive. Message us for details.",
+      "instagram": "Our Nikah booklets and Nikah plates for the couple, here at Wrist.Hive. Message us for details. #NikahBooklet #NikahPlate #WristHive",
+      "scene": "plate and booklet",
+      "palette": "blue"
+    }
+  },
+  {
+    "id": 10,
+    "idea": "Promote rings and bracelets together. Invite customers to message us.",
+    "writer": "Offline writer",
+    "pack": {
+      "linkedin": "At Wrist.Hive in Sargodha, we sell rings and bracelets.\n\nMessage us for details.",
+      "x": "Shop rings and bracelets at Wrist.Hive. Message us for details.",
+      "instagram": "Our rings and bracelets, here at Wrist.Hive. Message us for details. #Rings #Bracelets #WristHive",
+      "scene": "ring and bracelet",
+      "palette": "lilac"
+    }
+  }
+]
